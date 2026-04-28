@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <title>Đếm Ngược Thi Đại Học</title>
+
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#0f172a">
+
+    <style>
+        body {
+            font-family: Arial;
+            text-align: center;
+            margin-top: 80px;
+            background: #0f172a;
+            color: #fff;
+        }
+        #countdown {
+            font-size: 45px;
+            margin-top: 20px;
+            color: #22c55e;
+        }
+        #message {
+            margin-top: 10px;
+            font-size: 18px;
+        }
+        input, button {
+            padding: 10px;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+<body>
+
+<h1>📚 Countdown Thi Đại Học</h1>
+
+<input type="date" id="date">
+<br>
+<button onclick="save()">Lưu ngày</button>
+
+<div id="countdown"></div>
+<div id="message"></div>
+
+<script>
+let interval;
+
+function run(target){
+    clearInterval(interval);
+
+    interval = setInterval(()=>{
+        let now = new Date();
+        let diff = target - now;
+
+        if(diff <= 0){
+            countdown.innerHTML = "🔥 ĐI THI!";
+            message.innerHTML = "Tự tin lên 💪";
+            return;
+        }
+
+        let days = Math.floor(diff/(1000*60*60*24));
+        let hours = Math.floor((diff/(1000*60*60))%24);
+
+        countdown.innerHTML = days + " ngày " + hours + " giờ";
+
+        // đổi màu
+        if(days < 10){
+            countdown.style.color = "red";
+        }else if(days < 30){
+            countdown.style.color = "orange";
+        }else{
+            countdown.style.color = "#22c55e";
+        }
+
+        // message
+        if(days > 30){
+            message.innerHTML = "Còn nhiều thời gian 📖";
+        }else if(days > 10){
+            message.innerHTML = "Tăng tốc 🚀";
+        }else{
+            message.innerHTML = "⚠️ Sắp tới rồi!!!";
+        }
+
+    },1000);
+}
+
+function save(){
+    let d = date.value;
+    localStorage.setItem("exam", d);
+    run(new Date(d));
+}
+
+let saved = localStorage.getItem("exam");
+if(saved){
+    date.value = saved;
+    run(new Date(saved));
+}
+</script>
+
+<script>
+if ("serviceWorker" in navigator) {
+    navigator.serviceWorker.register("sw.js");
+}
+</script>
+
+</body>
+</html>
